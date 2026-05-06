@@ -1,80 +1,49 @@
-<div align="center">
-  <h1>OCR Service</h1>
-  <p align="center">
-  </p>
-  <p>ROS2 Package for OCR Service</p>
+# OCR Service
 
-  <a href="https://ubuntu.com/download/qualcomm-iot" target="_blank"><img src="https://img.shields.io/badge/Qualcomm%20Ubuntu-E95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Qualcomm Ubuntu"></a>
-  <a href="https://docs.ros.org/en/jazzy/" target="_blank"><img src="https://img.shields.io/badge/ROS%20Jazzy-1c428a?style=for-the-badge&logo=ros&logoColor=white" alt="Jazzy"></a>
+ROS 2 package for Optical Character Recognition (OCR) on Qualcomm platforms.
 
-</div>
+Subscribes to an image topic and publishes extracted text as a string topic.
 
 ---
-## 👋 Overview
 
-[OCR Service](https://github.com/qualcomm-qrb-ros/ocr_service) is a Project provide ROS2 package written by python for OCR(Optical Character Recognition). It contains:
+## Table of Contents
 
-* Standard ROS Node support Image topic input & Text topic output.
-* User guide covers:
-  - Service definitions, inputs, and outputs  
-  - Installing the Debian package & dependencies via Ubuntu PPA  
-  - Running project executables  
-  - Building the project from source  
+- [Supported Targets](#supported-targets)
+- [APIs](#apis)
+- [Usage](#usage)
+- [Build from Source](#build-from-source)
+- [License](#license)
 
-<div align="center">
-  <img src="./docs/assets/architecture.png" alt="architecture">
-</div>
-
-<br>
-
-`ocr_service` subscribe image topic input & output text topic output.
-
-## 🔎 Table of contents
-  * [Supported targets](#-supported-targets)
-  * [APIs](#-apis)
-  * [Installation](#-installation)
-  * [Usage](#-usage)
-  * [Build from source](#-build-from-source)
-  * [Contributing](#-contributing)
-  * [Contributors](#%EF%B8%8F-contributors)
-  * [License](#-license)
-## 🎯 Supported targets
-
-<table >
-  <tr>
-    <th>Development Hardware</th>
-    <td>Qualcomm Dragonwing™ RB3 Gen2</td>
-    <td>Qualcomm Dragonwing™ IQ-9075 EVK</td>
-  </tr>
-  <tr>
-    <th>Hardware Overview</th>
-    <th><a href="https://www.qualcomm.com/developer/hardware/rb3-gen-2-development-kit"><img src="https://s7d1.scene7.com/is/image/dmqualcommprod/rb3-gen2-carousel?fmt=webp-alpha&qlt=85" width="180"/></a></th>
-    <th><a href="https://www.qualcomm.com/products/internet-of-things/industrial-processors/iq9-series/iq-9075"><img src="https://s7d1.scene7.com/is/image/dmqualcommprod/dragonwing-IQ-9075-EVK?$QC_Responsive$&fmt=png-alpha" width="160"></a></th>
-  </tr>
-</table>
 ---
 
-## 🎯 APIs
+## Supported Targets
+
+| Development Hardware | Qualcomm Dragonwing™ RB3 Gen2 | Qualcomm Dragonwing™ IQ-9075 EVK |
+|---|---|---|
+
+---
+
+## APIs
+
 ### Client
 
-| input                                 | output                                                        |
-| ------------------------------------- | ------------------------------------------------------------- |
-| Topic name : image topic name(String) | Topic name : OCR result (String) <br>OCR request status: Bool |
+| Input | Output |
+|---|---|
+| Topic name: image topic name (String) | Topic name: OCR result (String), OCR request status: Bool |
 
-### Server and Process Node：
+### Server and Process Node
 
-| Input                     | Output                 |
-| ------------------------- | ---------------------- |
-| Topic : sensor_msgs/Image | Topic : Std_msg/String |
+| Input | Output |
+|---|---|
+| Topic: `sensor_msgs/Image` | Topic: `std_msgs/String` |
 
-### Test Node:
+### Test Node
 
-| Input                     | Output                                              |
-| ------------------------- | --------------------------------------------------- |
-| String : image topic name <br> String : picture path |  Topic : sensor_msgs/Image |
-## Service msg
+| Input | Output |
+|---|---|
+| String: image topic name, String: picture path | Topic: `sensor_msgs/Image` |
 
-### ocr_service::ocr_msg::OcrRequest
+### Service Message — `ocr_service::ocr_msg::OcrRequest`
 
 ```
 string image_topic_name
@@ -82,31 +51,10 @@ string image_topic_name
 string ocr_topic_name
 bool success
 ```
+
 ---
 
-## ✨ Installation
-
-### Add Qualcomm IoT PPA for Ubuntu
-
-```bash
-sudo add-apt-repository ppa:ubuntu-qcom-iot/qcom-ppa
-sudo add-apt-repository ppa:ubuntu-qcom-iot/qirp
-sudo apt update
-```
-
-### Install Debian Package
-
-```bash
-sudo apt install ros-jazzy-ocr-service
-```
-
-### Install Python Dependencies
-
-```bash
-pip3 install pytesseract
-```
----
-## 🚀 Usage
+## Usage
 
 ```bash
 # Terminal 1: launch ocr_server
@@ -118,51 +66,60 @@ ros2 run ocr_service ocr_server
 ```bash
 # Terminal 2: launch ocr_testnode
 export HOME=/home
-source /opt/ros/jazzy/setup.sh
+source /opt/ros/jazzy/setup.bash
 ros2 run ocr_service ocr_testnode --topic <image_topic> --picture <image_path>
 ```
 
 ```bash
 # Terminal 3: launch ocr_client
 export HOME=/home
-source /opt/ros/jazzy/setup.sh
+source /opt/ros/jazzy/setup.bash
 ros2 run ocr_service ocr_client <image_topic>
 ```
 
 ---
 
-## 🧱 Build From Source
+## Build from Source
 
-### Dependencies
+Source is located at `sources/quic-qrb-ros/ocr_service/` in the workspace.
 
-```bash
-apt install ros-jazzy-example-interfaces ros-jazzy-ocr-msg python3-setuptools
-```
+### Enable the packages
 
-### Build OCR_Service
+The OCR packages are disabled by default. Remove the disable markers to include them in the build:
 
 ```bash
-git clone https://github.com/qualcomm-qrb-ros/ocr_service.git
-colcon build
+rm sources/quic-qrb-ros/ocr_service/ocr_msg/.disable_package
+rm sources/quic-qrb-ros/ocr_service/ocr_ros2node/.disable_package
 ```
+
+### Build
+
+```bash
+cd build-utils/ubuntu/
+python3 build.py --gen-debians --package ros-jazzy-ocr-msg
+python3 build.py --gen-debians --package ros-jazzy-ocr-service
+```
+
+Built `.deb` files are output to:
+
+```
+<workspace>/debian_packages/oss/ros-jazzy-ocr-msg/
+<workspace>/debian_packages/oss/ros-jazzy-ocr-service/
+```
+
+### Build dependencies
+
+| Package | Source |
+|---|---|
+| `ros-jazzy-example-interfaces` | apt |
+| `ros-jazzy-ocr-msg` | built above |
+| `python3-opencv` | apt |
+| `python-is-python3` | apt |
+| `tesseract-ocr` | apt |
+| `pytesseract` | pip |
 
 ---
 
-## 🤝 Contributing
+## License
 
-We love community contributions! Get started by reading our [CONTRIBUTING.md](CONTRIBUTING.md).<br>
-Feel free to create an issue for bug report, feature requests or any discussion💡.
-
-## ❤️ Contributors
-
-Thanks to all our contributors who have helped make this project better!
-
-<table>
-  <tr>
-    <td align="center"><a href="https://github.com/whisper-chen"><img src="https://avatars.githubusercontent.com/u/131732949?v=4&size=64" width="100" height="100" alt="quic-zhanlin"/><br /><sub><b>Whisper-chen</b></sub></a></td>
-  </tr>
-</table>
-
-## 📄 License
-
-This project is licensed under the **BSD 3-Clause-Clear (“New” or “Revised”) License**.
+This project is licensed under the **BSD 3-Clause-Clear ("New" or "Revised") License**.
