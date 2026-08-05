@@ -1,0 +1,21 @@
+From e7cc9dc4c0310d07e8adb1a1abe12aa6241a5153 Mon Sep 17 00:00:00 2001
+From: chalia <chalia@qti.qualcomm.com>
+Date: Thu, 30 Jul 2026 15:15:26 +0800
+Subject: [PATCH] ocr-service: drop python3-opencv dependency
+
+Change-Id: I0bf157d907ebe0e76f6eda54d7241b04dc7c8ec4
+---
+ ocr_ros2node/debian/control | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/ocr_ros2node/debian/control b/ocr_ros2node/debian/control
+index b9cbf69..7d22c7d 100644
+--- a/ocr_ros2node/debian/control
++++ b/ocr_ros2node/debian/control
+@@ -8,5 +8,5 @@ Standards-Version: 3.9.2
+ 
+ Package: ros-jazzy-ocr-service
+ Architecture: any
+-Depends: ${python3:Depends}, ${misc:Depends}, ros-jazzy-example-interfaces, ros-jazzy-ocr-msg, python3-opencv, python-is-python3, tesseract-ocr
++Depends: ${python3:Depends}, ${misc:Depends}, ros-jazzy-example-interfaces, ros-jazzy-ocr-msg, python-is-python3, tesseract-ocr
+ Description: OCR Image process ros2 node
